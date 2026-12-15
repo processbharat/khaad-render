@@ -130,7 +130,7 @@ function frame(t){
   const c=camAt(t),sp=Math.sin(c.p),cp=Math.cos(c.p);
   C.position.set(c.x-Math.sin(c.b)*sp*c.d,cp*c.d,c.z+Math.cos(c.b)*sp*c.d);C.up.set(0,1,0);C.lookAt(c.x,0,c.z);C.updateMatrixWorld(true);
   C.near=Math.max(c.d*.004,1e-6);C.far=c.d*80;C.updateProjectionMatrix();
-  U.hz0.value=c.d*1.05;U.hz1.value=c.d*3.2;
+  const nearK=fade(c.d,K[0][3]*.03,K[0][3]*.3);U.hz0.value=c.d*(1.05+2.5*(1-nearK));U.hz1.value=c.d*(3.2+8*(1-nearK));
   PM.forEach(({p,m})=>{m.uniforms.po.value=1-fade(c.d,Math.max(p.w,p.h)*2.2,Math.max(p.w,p.h)*4.5)});
   const px=c.d*.0011;
   CC.material.uniforms.tm.value=CS.material.uniforms.tm.value=t;
