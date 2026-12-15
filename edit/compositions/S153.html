@@ -1,0 +1,43 @@
+<template>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;font-family:Montserrat;color:#fff;
+ background:radial-gradient(ellipse at 30% 25%,#1d2a3c 0%,#0c121b 45%,#05070a 100%)}
+.bgg{position:absolute;inset:-60px;background:
+ radial-gradient(circle at 78% 70%,rgba(255,210,63,.10),transparent 42%),
+ radial-gradient(circle at 18% 80%,rgba(80,140,220,.12),transparent 45%);}
+.gridl{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:96px 96px}
+.sweep{position:absolute;top:-200px;left:-900px;width:600px;height:1500px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay}
+.src{position:absolute;right:36px;bottom:30px;background:rgba(0,0,0,.55);color:#ddd;font:500 17px Inter;padding:4px 10px;letter-spacing:.04em}
+.tag{display:inline-block;background:#0d0d0d;color:#fff;font:700 34px Montserrat;letter-spacing:.08em;padding:10px 22px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 12px 30px rgba(0,0,0,.5)}
+.tag.y{background:#ffd23f;color:#111;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tag.r{background:#d62828}
+.big{font:800 132px/1.02 Montserrat;letter-spacing:.01em;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.mid{font:800 76px/1.1 Montserrat;letter-spacing:.02em}
+.sm{font:600 34px/1.35 Inter;color:#cfd6df}
+.yel{color:#ffd23f}.red{color:#ff4d4d}.org{color:#ff9f1c}.grn{color:#43d16b}.cy{color:#7fd3ff}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.card{position:absolute;background:#f4f1ea;color:#111;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+</style>
+<div id="root" data-composition-id="S153" data-width="1920" data-height="1080">
+<div class="bgg" id="S153-bgg"></div><div class="gridl"></div><div class="sweep" id="S153-sweep"></div>
+<video id="S153-v0" class="clip" data-start="0.0" data-duration="2.415" data-track-index="0" src="assets/ai/S036.mp4" muted playsinline style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover"></video><div id="S153-t0" style="position:absolute;left:60px;top:920px;opacity:0"><div class="tag y">BONES</div></div><video id="S153-v1" class="clip" data-start="2.415" data-duration="2.415" data-track-index="1" src="assets/ai/S041.mp4" muted playsinline style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover"></video><div id="S153-t1" style="position:absolute;left:60px;top:920px;opacity:0"><div class="tag y">BIRD DROPPINGS</div></div><video id="S153-v2" class="clip" data-start="4.83" data-duration="2.415" data-track-index="2" src="assets/maps/S043.mp4" muted playsinline style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover"></video><div id="S153-t2" style="position:absolute;left:60px;top:920px;opacity:0"><div class="tag y">WAR</div></div><video id="S153-v3" class="clip" data-start="7.245" data-duration="2.415" data-track-index="3" src="assets/maps/S049.mp4" muted playsinline style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;object-fit:cover"></video><div id="S153-t3" style="position:absolute;left:60px;top:920px;opacity:0"><div class="tag y">A WHOLE COUNTRY DUG OUT</div></div>
+<div class="vig"></div>
+<svg class="grain" width="1920" height="1080"><filter id="S153-gf"><feTurbulence id="S153-grainT" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1920" height="1080" filter="url(#S153-gf)"/></svg>
+
+</div>
+<script>
+(function(){
+const DUR=9.66;const F=f=>f*DUR;
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#S153-bgg',{x:-30,y:-10},{x:30,y:10,duration:DUR,ease:'none'},0);
+tl.fromTo('#S153-sweep',{x:0},{x:3200,duration:Math.min(DUR,6),ease:'power1.inOut'},F(.05));
+const gt=document.getElementById('S153-grainT');const g={s:0};tl.to(g,{s:DUR*24,duration:DUR,ease:'none',onUpdate:()=>gt.setAttribute('seed',String(Math.floor(g.s)%97))},0);
+tl.fromTo('#S153-t0',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(0.05));tl.fromTo('#S153-t1',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(0.3));tl.fromTo('#S153-t2',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(0.55));tl.fromTo('#S153-t3',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(0.8));
+window.__timelines["S153"]=tl;
+})();
+</script>
+</template>
