@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#070b14}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;background:linear-gradient(180deg,#0a1426 0%,#3d5674 38%,#8fa6c2 62%,#8fa6c2 100%)}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.5) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+.anc{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+.pin{position:absolute;left:-23px;top:-63px;transform-origin:23px 63px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.shadow{position:absolute;left:-14px;top:-5px;width:28px;height:10px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
+.lw{position:absolute;top:-56px;white-space:nowrap}
+.lbl{display:inline-block;background:#0d0d0d;color:#fff;font:700 30px Montserrat;padding:8px 18px;letter-spacing:.07em;white-space:nowrap;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.5)}
+.lbl.y{background:#ffd23f;color:#111}
+.lbl.r{background:#d62828}
+.lbl.o{background:#ff9f1c;color:#111}
+.lbl.s{font-size:22px;padding:5px 13px}
+.cen{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#0d0d0d;box-shadow:0 0 0 2.5px #fff,0 4px 10px rgba(0,0,0,.5)}
+.ldr{position:absolute;left:-1.5px;width:3px;background:#0d0d0d;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+.lead{position:absolute}
+.lead.r{left:-3px}
+.lead.l{right:-3px}
+.stamp{position:absolute;left:0;top:0;border:8px solid #ff3d3d;color:#ff5252;font:800 52px/1 Montserrat;padding:12px 26px;letter-spacing:.09em;background:rgba(6,6,6,.85);white-space:nowrap;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ttl{position:absolute;left:96px;top:84px;opacity:0}
+.ttl span{display:inline-block;background:#ffd23f;color:#111;font:800 40px Montserrat;letter-spacing:.08em;padding:10px 22px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.src{position:absolute;right:36px;bottom:30px;background:rgba(0,0,0,.55);color:#ddd;font:500 17px Inter;padding:4px 10px;letter-spacing:.04em}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="6.41" data-width="1920" data-height="1080">
+<canvas id="gl" class="gl" width="1920" height="1080" data-layout-ignore></canvas>
+<canvas id="glG" class="gl" width="1920" height="1080" data-layout-ignore></canvas>
+<div class="anc" id="pin0" data-layout-allow-overlap data-layout-allow-overflow><div class="shadow"></div><div class="pin" id="pin0P"><svg viewBox="0 0 44 60" width="46" height="63"><path d="M22 0C10 0 0 10 0 22c0 16 22 38 22 38s22-22 22-38C44 10 34 0 22 0z" fill="#e02020" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="22" r="8" fill="#fff"/></svg></div><div class="lw" id="pin0L" style="left:34px"><div class="lbl r">SPAIN</div></div></div>
+<div class="anc" id="pin1" data-layout-allow-overlap data-layout-allow-overflow><div class="shadow"></div><div class="pin" id="pin1P"><svg viewBox="0 0 44 60" width="46" height="63"><path d="M22 0C10 0 0 10 0 22c0 16 22 38 22 38s22-22 22-38C44 10 34 0 22 0z" fill="#ffd23f" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="22" r="8" fill="#fff"/></svg></div><div class="lw" id="pin1L" style="right:34px"><div class="lbl y">CHINCHA ISLANDS, PERU</div></div></div>
+<div class="anc" id="tag0" data-layout-allow-overlap data-layout-allow-overflow><div class="cen"><div id="tag0I"><div class="lbl r">SPANISH NAVY</div></div></div></div>
+<div id="ttl" class="ttl" data-layout-allow-overflow><span>1864</span></div>
+<div class="vig" data-layout-ignore></div>
+<svg class="grain" data-layout-ignore width="1920" height="1080"><filter id="gf"><feTurbulence id="grainT" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1920" height="1080" filter="url(#gf)"/></svg>
+<div class="src" data-layout-ignore>IMAGERY: ESRI, MAXAR, EARTHSTAR GEOGRAPHICS</div>
+<script>window.MAPDATA={"dur":6.41,"z":4,"keys":[[0.32,7.68,6.7668,14.8119,0,0],[0.388,7.68,6.7668,11.3938,16,0],[1.0,6.5422,8.5932,9.9696,24,0]],"drift":1.5,"haze":9414338,"base":{"x":0,"z":0,"w":15.36,"h":17.92},"outer":{"name":"outer","x":-7.68,"z":-12.8,"w":30.72,"h":40.96},"patches":[],"fills":[],"borders":[],"cloud":{"sc":0.22181,"h":0.7406,"op":0.45},"routes":[{"color":16734799,"t0":0.4016,"t1":0.8504,"pts":[[12.0832,3.2139],[10.5244,5.3568],[9.0453,8.2496],[7.68,10.8724],[6.2009,13.4257],[5.2907,15.6115],[4.2667,14.8172],[3.9253,11.9358],[4.1074,9.2421]]}],"pins":[{"id":"pin0","at":[12.379,2.647],"t0":0.354,"t1":null},{"id":"pin1","at":[4.1074,9.2421],"t0":0.8096,"t1":null}],"tags":[{"id":"tag0","at":[9.3867,10.0032],"t0":0.592,"t1":null,"stamp":false}],"pulses":[],"dots":[],"sepia":0.3,"title":{"text":"1864","t0":0.0,"t1":null},"globe":{"f":0.32,"from":[-100,2.4],"to":[-45,8],"alt0":2.7,"alt1":2.2526}};</script>
+<script src="assets/mapengine.js"></script>
+</div></body></html>

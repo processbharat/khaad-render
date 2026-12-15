@@ -16,6 +16,30 @@ function tex(src){let t;loads.push(new Promise(res=>{t=TL.load(src,res,undefined
 const S=new THREE.Scene();
 const C=new THREE.PerspectiveCamera(34,1920/1080,0.02,4000);
 
+/* ---------- globe intro: whole Earth in space, then dive into the flat satellite map ---------- */
+const G=D.globe;let RG=null,SG,CG,earth;
+if(G){
+  RG=new THREE.WebGLRenderer({canvas:$('glG'),antialias:true,preserveDrawingBuffer:true,alpha:true});RG.setPixelRatio(1);RG.setSize(1920,1080,false);RG.outputEncoding=THREE.sRGBEncoding;
+  SG=new THREE.Scene();SG.background=new THREE.Color(0x03050a);CG=new THREE.PerspectiveCamera(34,1920/1080,0.001,200);
+  const gt=new THREE.TextureLoader().load('assets/map/globe.jpg');loads.push(new Promise(res=>{const i=new Image();i.onload=res;i.onerror=res;i.src='assets/map/globe.jpg'}));
+  gt.encoding=THREE.sRGBEncoding;gt.anisotropy=RG.capabilities.getMaxAnisotropy();
+  earth=new THREE.Mesh(new THREE.SphereGeometry(1,192,128),new THREE.MeshBasicMaterial({map:gt}));SG.add(earth);
+  SG.add(new THREE.Mesh(new THREE.SphereGeometry(1.035,96,64),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(vN,vV)),2.2);gl_FragColor=vec4(vec3(.35,.6,1.)*f*1.5,f);}'})));
+  let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const p=[],c=[];
+  for(let i=0;i<2600;i++){const u=rnd()*2-1,a=rnd()*Math.PI*2,r=60+rnd()*10,q=Math.sqrt(1-u*u);p.push(r*q*Math.cos(a),r*u,r*q*Math.sin(a));const b=.35+rnd()*.65;c.push(b,b,b*1.05)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+  SG.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.6,sizeAttenuation:false,vertexColors:true})));
+}
+function sph(lon,lat,r){const ph=(lon+180)/360*Math.PI*2,th=(90-lat)/180*Math.PI;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th)*r,Math.cos(th)*r,Math.sin(ph)*Math.sin(th)*r)}
+function globeFrame(t){
+  if(!G)return;const end=F(G.f);const a=1-fade(t,end-.35,end);$('glG').style.opacity=a;if(a<=0)return;
+  const u=sio(cl(t/end,0,1)),u2=1-Math.pow(1-cl(t/end,0,1),2.4);
+  const lon=lerp(G.from[0],G.to[0],u),lat=lerp(G.from[1],G.to[1],u),r=lerp(1+G.alt0,1+G.alt1,u2);
+  earth.rotation.y=0;CG.position.copy(sph(lon,lat,r));CG.up.copy(sph(lon,lat+.5,1).sub(sph(lon,lat,1)).normalize());CG.lookAt(0,0,0);CG.updateMatrixWorld(true);RG.render(SG,CG);
+}
+
 /* ---------- satellite planes with grade + distance haze ---------- */
 const U={hz0:{value:10},hz1:{value:40},haze:{value:new THREE.Color(D.haze||0x8fa6c2)},sep:{value:D.sepia||0}};
 const satVS='varying vec2 vU;varying float vD;void main(){vU=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}';
@@ -102,6 +126,7 @@ const win=(t,o)=>fade(t,F(o.t0),F(o.t0)+.25)*(o.t1!=null?1-fade(t,F(o.t1)-.25,F(
 const gr=$('grainT');
 
 function frame(t){
+  globeFrame(t);
   const c=camAt(t),sp=Math.sin(c.p),cp=Math.cos(c.p);
   C.position.set(c.x-Math.sin(c.b)*sp*c.d,cp*c.d,c.z+Math.cos(c.b)*sp*c.d);C.up.set(0,1,0);C.lookAt(c.x,0,c.z);C.updateMatrixWorld(true);
   C.near=Math.max(c.d*.004,1e-6);C.far=c.d*80;C.updateProjectionMatrix();

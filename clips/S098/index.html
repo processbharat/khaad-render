@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#070b14}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;background:linear-gradient(180deg,#0a1426 0%,#3d5674 38%,#8fa6c2 62%,#8fa6c2 100%)}
+canvas.gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.5) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+.anc{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+.pin{position:absolute;left:-23px;top:-63px;transform-origin:23px 63px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.shadow{position:absolute;left:-14px;top:-5px;width:28px;height:10px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
+.lw{position:absolute;top:-56px;white-space:nowrap}
+.lbl{display:inline-block;background:#0d0d0d;color:#fff;font:700 30px Montserrat;padding:8px 18px;letter-spacing:.07em;white-space:nowrap;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.5)}
+.lbl.y{background:#ffd23f;color:#111}
+.lbl.r{background:#d62828}
+.lbl.o{background:#ff9f1c;color:#111}
+.lbl.s{font-size:22px;padding:5px 13px}
+.cen{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#0d0d0d;box-shadow:0 0 0 2.5px #fff,0 4px 10px rgba(0,0,0,.5)}
+.ldr{position:absolute;left:-1.5px;width:3px;background:#0d0d0d;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+.lead{position:absolute}
+.lead.r{left:-3px}
+.lead.l{right:-3px}
+.stamp{position:absolute;left:0;top:0;border:8px solid #ff3d3d;color:#ff5252;font:800 52px/1 Montserrat;padding:12px 26px;letter-spacing:.09em;background:rgba(6,6,6,.85);white-space:nowrap;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.ttl{position:absolute;left:96px;top:84px;opacity:0}
+.ttl span{display:inline-block;background:#ffd23f;color:#111;font:800 40px Montserrat;letter-spacing:.08em;padding:10px 22px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.src{position:absolute;right:36px;bottom:30px;background:rgba(0,0,0,.55);color:#ddd;font:500 17px Inter;padding:4px 10px;letter-spacing:.04em}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="11.53" data-width="1920" data-height="1080">
+<canvas id="gl" class="gl" width="1920" height="1080" data-layout-ignore></canvas>
+<canvas id="glG" class="gl" width="1920" height="1080" data-layout-ignore></canvas>
+<div class="anc" id="tag0" data-layout-allow-overlap data-layout-allow-overflow><div class="dot"></div><div class="ldr" style="height:70px;top:-70px"></div><div class="lead r" style="bottom:70px"><div id="tag0I"><div class="lbl k">QATAR</div></div></div></div>
+<div class="anc" id="tag1" data-layout-allow-overlap data-layout-allow-overflow><div class="cen"><div id="tag1I"><div class="lbl k">SAUDI ARABIA</div></div></div></div>
+<div class="anc" id="tag2" data-layout-allow-overlap data-layout-allow-overflow><div class="cen"><div id="tag2I"><div class="lbl k">OMAN</div></div></div></div>
+<div class="anc" id="tag3" data-layout-allow-overlap data-layout-allow-overflow><div class="cen"><div id="tag3I"><div class="lbl k">RUSSIA</div></div></div></div>
+<div id="ttl" class="ttl" data-layout-allow-overflow><span>CHEAP GAS = CHEAP UREA</span></div>
+<div class="vig" data-layout-ignore></div>
+<svg class="grain" data-layout-ignore width="1920" height="1080"><filter id="gf"><feTurbulence id="grainT" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="1920" height="1080" filter="url(#gf)"/></svg>
+<div class="src" data-layout-ignore>IMAGERY: ESRI, MAXAR, EARTHSTAR GEOGRAPHICS</div>
+<script>window.MAPDATA={"dur":11.53,"z":4,"keys":[[0.225,5.9164,7.8266,11.9671,0,0],[0.3025,5.9164,7.8266,9.2055,18,0],[1.0,5.9164,8.5442,7.2313,28,0]],"drift":1.5,"haze":9414338,"base":{"x":0,"z":0,"w":10.24,"h":12.8},"outer":{"name":"outer","x":-10.24,"z":-7.68,"w":30.72,"h":30.72},"patches":[],"fills":[{"img":"fill_QAT.png","t0":0.3412,"t1":null,"op":0.28,"pulse":false},{"img":"fill_SAU.png","t0":0.4343,"t1":null,"op":0.28,"pulse":false},{"img":"fill_OMN.png","t0":0.5272,"t1":null,"op":0.28,"pulse":false},{"img":"fill_RUS.png","t0":0.6203,"t1":null,"op":0.28,"pulse":false}],"borders":[],"cloud":{"sc":0.27454,"h":0.5984,"op":0.45},"routes":[],"pins":[],"tags":[{"id":"tag0","at":[5.8254,9.823],"t0":0.3645,"t1":null,"stamp":false},{"id":"tag1","at":[5.12,10.0479],"t0":0.4575,"t1":null,"stamp":false},{"id":"tag2","at":[6.4853,10.3553],"t0":0.5505,"t1":null,"stamp":false},{"id":"tag3","at":[6.2578,4.6567],"t0":0.6435,"t1":null,"stamp":false}],"pulses":[],"dots":[],"sepia":0,"title":{"text":"CHEAP GAS = CHEAP UREA","t0":0.0,"t1":null},"globe":{"f":0.225,"from":[-3,12.0],"to":[52,40],"alt0":2.7,"alt1":1.4079}};</script>
+<script src="assets/mapengine.js"></script>
+</div></body></html>
