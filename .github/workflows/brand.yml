@@ -31,7 +31,7 @@ jobs:
         run: |
           for f in $(ls parts/part_*.mp4 | sort); do echo "file '$PWD/$f'" >> list.txt; done
           ffmpeg -v error -y -f concat -safe 0 -i list.txt -i p_badge.png -i master_audio.m4a \
-            -filter_complex "[1:v]scale=104:104[l];[0:v][l]overlay=1687:849:format=auto[v]" \
+            -filter_complex "[1:v]scale=80:80:flags=lanczos[l];[0:v][l]overlay=1700:860:format=auto[v]" \
             -map "[v]" -map 2:a:0 -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart khaad_final_branded.mp4
           ffprobe -v error -show_entries format=duration -of csv=p=0 khaad_final_branded.mp4
       - uses: actions/upload-artifact@v4
