@@ -1,0 +1,42 @@
+name: brand
+on:
+  workflow_dispatch:
+    inputs:
+      parts_run:
+        description: 'run id of the final render whose part_* artifacts to use'
+        default: '49610851921'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  brand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            master_audio.m4a
+            p_badge.png
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part_*
+          path: parts
+          merge-multiple: true
+          run-id: ${{ inputs.parts_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: join + P badge over the Flow watermark + final audio
+        run: |
+          for f in $(ls parts/part_*.mp4 | sort); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -i p_badge.png -i master_audio.m4a \
+            -filter_complex "[1:v]scale=104:104[l];[0:v][l]overlay=1687:849:format=auto[v]" \
+            -map "[v]" -map 2:a:0 -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart khaad_final_branded.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 khaad_final_branded.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: khaad_final_branded
+          path: khaad_final_branded.mp4
+          compression-level: 0
+          retention-days: 14
